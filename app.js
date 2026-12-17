@@ -17,6 +17,19 @@ const copy=u=>(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reje
 const md=s=>window.marked?marked.parse(String(s||''),{breaks:true}):esc(s).replace(/\n/g,'<br>');
 const root=document.documentElement;
 try{root.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){root.dataset.theme='dark'}
+
+function fancy(sel){
+  const w=document.createElement('div');w.className='cs';sel.classList.add('cs-native');sel.parentNode.insertBefore(w,sel);w.appendChild(sel);
+  const b=document.createElement('button'),l=document.createElement('div');b.type='button';b.className='cs-btn';l.className='cs-list';w.append(b,l);
+  const sync=()=>{b.innerHTML=`<span>${esc(sel.selectedOptions[0]?.textContent||'')}</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>`;
+    b.classList.toggle('ph',sel.value==='');
+    l.innerHTML=[...sel.options].map((o,i)=>`<div class="cs-opt${o.selected?' on':''}${o.value===''&&sel.id!=='sort'?' ph':''}" data-i="${i}">${esc(o.textContent)}</div>`).join('')};
+  sync();
+  b.onclick=e=>{e.stopPropagation();document.querySelectorAll('.cs.open').forEach(x=>x!==w&&x.classList.remove('open'));w.classList.toggle('open')};
+  l.onclick=e=>{const o=e.target.closest('.cs-opt');if(!o)return;sel.selectedIndex=+o.dataset.i;sync();w.classList.remove('open');sel.dispatchEvent(new Event('change',{bubbles:true}))};
+}
+document.addEventListener('click',()=>document.querySelectorAll('.cs.open').forEach(x=>x.classList.remove('open')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.cs.open').forEach(x=>x.classList.remove('open'))});
 function renderTop(){
   $('#top').outerHTML=`<header class="topbar"><a class="ib" href="${SEITE.home}" title="Startseite">⌂</a>
   <a class="logo" href="index.html"><img src="${SEITE.logo}" alt="${esc(SEITE.name)}" onerror="this.outerHTML='<b>${esc(SEITE.name)}</b>'"></a><span class="sp"></span>
@@ -54,7 +67,7 @@ if(document.body.dataset.page==='index'){
   document.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){S.typ=t.dataset.t;S._a=1;['mc','lo','kat','env'].forEach(k=>S[k].clear());draw()}});
   document.addEventListener('change',e=>{const el=e.target;if(el.id==='all'){S.all=el.checked;draw()}else if(el.dataset.s){const m={Spielversion:S.mc,Loader:S.lo,Kategorie:S.kat,Umgebung:S.env};tog(m[el.dataset.s],el.dataset.v)}});
   document.addEventListener('input',e=>{if(e.target.id==='vq'){S.vq=e.target.value;S._f=1;draw();const f=$('#vq');f.focus();f.setSelectionRange(99,99)}});
-  $('#q').oninput=e=>{S.q=e.target.value;draw();};$('#sort').onchange=e=>{S.sort=e.target.value;draw()};
+  $('#q').oninput=e=>{S.q=e.target.value;draw();};$('#sort').onchange=e=>{S.sort=e.target.value;draw()};fancy($('#sort'));
   draw();
 }
 
@@ -89,9 +102,9 @@ if(document.body.dataset.page==='projekt'){
     function modal(){
       const mc=mcOf(p),tp=p.typ==='tp',lo=loOf(p),m=$('#modal');
       m.innerHTML=`<div class="mb"><div style="display:flex;justify-content:space-between"><h2>${esc(p.titel)} herunterladen</h2><button class="ib" data-x>✕</button></div>
-      <div class="two"><select id="sm"><option value="">Spielversion auswählen</option>${mc.map(v=>`<option>${v}</option>`).join('')}</select>
-      ${tp?'<span></span>':`<select id="sl"><option value="">Loader auswählen</option>${lo.map(l=>`<option value="${l}">${LOADER[l]||l}</option>`).join('')}</select>`}</div><div id="res" class="mu sm">Wähle ${tp?'eine Version':'Version und Loader'}.</div></div>`;
-      m.classList.add('on');
+      <div class="two${tp?' one':''}"><select id="sm"><option value="">Spielversion auswählen</option>${mc.map(v=>`<option>${v}</option>`).join('')}</select>
+      ${tp?'':`<select id="sl"><option value="">Loader auswählen</option>${lo.map(l=>`<option value="${l}">${LOADER[l]||l}</option>`).join('')}</select>`}</div><div id="res" class="mu sm">Wähle ${tp?'eine Version':'Version und Loader'}.</div></div>`;
+      m.querySelectorAll('select').forEach(fancy);m.classList.add('on');
       const upd=()=>{const v=$('#sm').value,l=tp?'':$('#sl').value;if(!v||(!tp&&!l))return;
         const hit=vs.filter(x=>x.mc.includes(v)&&(tp||(x.loader||[]).includes(l)));
         $('#res').innerHTML=hit.length?hit.map(x=>`<div class="row"><div class="f"><b>${esc(x.name)}</b></div><a class="btn" href="${esc(href(x.datei))}" ${/^https?:/.test(x.datei)?'target="_blank" rel="noopener"':'download'}>Download</a></div>`).join(''):'Für diese Auswahl gibt es keine Datei.'};

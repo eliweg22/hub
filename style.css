@@ -84,3 +84,15 @@ body,.topbar,.card,.box,.in,.chip,.row,.tab,.ib,.prose pre,.prose code,.prose bl
 .gal a{display:block;overflow:hidden;border-radius:12px}.gal img{transition:transform .35s}.gal a:hover img{transform:scale(1.06)}
 .modal.on{animation:fade .2s both}.modal.on .mb{animation:pop .28s cubic-bezier(.2,.7,.2,1) both}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Eigene Auswahlmenüs */
+.cs{position:relative}.cs-native{display:none!important}.bar .cs{min-width:190px}
+.cs-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:var(--card2);border:1px solid var(--bd);border-radius:12px;font-weight:600;cursor:pointer;text-align:left;transition:border-color .2s,background-color .2s}
+.cs-btn:hover,.cs.open .cs-btn{border-color:var(--ac)}.cs-btn.ph{color:var(--mu)}
+.cs-btn svg{flex-shrink:0;color:var(--mu);transition:transform .25s}.cs.open .cs-btn svg{transform:rotate(180deg);color:var(--ac)}
+.cs-list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:150;max-height:260px;overflow-y:auto;padding:6px;background:var(--card);border:1px solid var(--bd);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:top;transition:opacity .18s,transform .18s,visibility .18s}
+.cs.open .cs-list{opacity:1;visibility:visible;transform:none}
+.cs-opt{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:9px;font-weight:600;cursor:pointer;transition:background-color .15s,color .15s}
+.cs-opt:hover{background:var(--acbg)}.cs-opt.ph{color:var(--mu);font-weight:500}
+.cs-opt.on{color:var(--ac);background:var(--acbg)}.cs-opt.on::after{content:"✓";font-weight:800}
+.mb .two.one{grid-template-columns:1fr}
