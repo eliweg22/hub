@@ -60,8 +60,8 @@ Beschreibung mit **fett**, *kursiv* und [Links](https://eliweg22.github.io/).
 ## Was steckt im Pack?
 PvP-Texturepack für **Sam__345** mit angepassten Texturen und Modellen für den Kampf sowie zahlreichen GUI-Anpassungen.
 
-- **PvP & Items:** Schwerter, Bogen, Armbrust, Enderperle, Goldener Apfel, Pfeile, Schild, Feuer sowie Totem-Partikel und HUD/Herz-Sprites[cite: 1]
-- **Mod-Support:** Zahlreiche angepasste GUI-Texturen (u. a. AE2, Mekanism, Refined Storage, Twilight Forest, Iron Furnaces, Sophisticated Core)[cite: 1]
+- **PvP & Items:** Schwerter, Bogen, Armbrust, Enderperle, Goldener Apfel, Pfeile, Schild, Feuer sowie Totem-Partikel und HUD/Herz-Sprites
+- **Mod-Support:** Zahlreiche angepasste GUI-Texturen (u. a. AE2, Mekanism, Refined Storage, Twilight Forest, Iron Furnaces, Sophisticated Core)
 `,
     icon: 'bilder/sam-pvp-pack.png',
     autor: 'EliWeg22',
