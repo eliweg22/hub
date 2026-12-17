@@ -13,13 +13,13 @@ const yt=s=>{s=String(s||'');const m=s.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{1
 const href=d=>d;
 const root=document.documentElement;
 try{root.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){root.dataset.theme='dark'}
-function top(){
+function renderTop(){
   $('#top').outerHTML=`<header class="topbar"><a class="ib" href="${SEITE.home}" title="Startseite">⌂</a>
   <a class="logo" href="index.html"><img src="${SEITE.logo}" alt="${esc(SEITE.name)}" onerror="this.outerHTML='<b>${esc(SEITE.name)}</b>'"></a><span class="sp"></span>
   <button class="ib" id="th" title="Hell/Dunkel">◐</button></header>`;
   $('#th').onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}};
 }
-top();
+renderTop();
 function iconHtml(p,c='ico'){return `<img class="${c}" src="${esc(p.icon||'')}" alt="" onerror="this.style.visibility='hidden'">`}
 
 if(document.body.dataset.page==='index'){
