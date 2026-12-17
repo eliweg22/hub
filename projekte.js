@@ -67,7 +67,7 @@ PvP-Texturepack für **Sam__345** mit angepassten Texturen und Modellen für den
     autor: 'EliWeg22',
     kategorien: ['PvP', 'GUI'],
     versionen: [
-      { name: '1.0', mc: ['1.21.1'], datei: 'tp/sam-pvp-pack.zip', datum: '2026-12-17', changelog: 'Erste Version des PvP-Packs für Sam__345.' }
+      { name: '1.0', mc: ['1.21.11'], datei: 'tp/sam-pvp-pack.zip', datum: '2026-12-17', changelog: 'Erste Version des PvP-Packs für Sam__345.' }
     ]
   },
 
