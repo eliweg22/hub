@@ -11,6 +11,7 @@ const lastOf=p=>p.versionen.map(v=>v.datum||'').sort().pop()||'';
 const isNew=p=>lastOf(p)&&(Date.now()-new Date(lastOf(p)))/864e5<=14;
 const yt=s=>{s=String(s||'');const m=s.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/)||s.match(/^([\w-]{11})$/);return m&&m[1]};
 const href=d=>d;
+const md=s=>window.marked?marked.parse(String(s||''),{breaks:true}):esc(s).replace(/\n/g,'<br>');
 const root=document.documentElement;
 try{root.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){root.dataset.theme='dark'}
 function renderTop(){
@@ -64,9 +65,9 @@ if(document.body.dataset.page==='projekt'){
     function view(){
       const y=yt(p.youtube),secs=['Beschreibung',...(p.galerie?.length?['Galerie']:[]),'Changelog','Versionen'];
       const body={
-        Beschreibung:`${y?`<iframe class="yt" src="https://www.youtube-nocookie.com/embed/${y}" allowfullscreen></iframe>`:''}<div class="prose">${String(p.beschreibung||'').split(/\n\n/).map(s=>`<p>${esc(s).replace(/\n/g,'<br>')}</p>`).join('')}</div>`,
+        Beschreibung:`${y?`<iframe class="yt" src="https://www.youtube-nocookie.com/embed/${y}" allowfullscreen></iframe>`:''}<div class="prose">${md(p.beschreibung)}</div>`,
         Galerie:`<div class="gal">${(p.galerie||[]).map(g=>`<a href="${esc(g.bild)}" target="_blank"><img src="${esc(g.bild)}" alt="${esc(g.titel)}" title="${esc(g.titel)}"></a>`).join('')}</div>`,
-        Changelog:vs.map(v=>`<h3>${esc(v.name)} <span class="mu sm">${esc(v.datum||'')}</span></h3><div class="cl">${esc(v.changelog||'Kein Changelog.')}</div>`).join(''),
+        Changelog:vs.map(v=>`<h3>${esc(v.name)} <span class="mu sm">${esc(v.datum||'')}</span></h3><div class="prose" style="margin-bottom:22px">${md(v.changelog||'Kein Changelog.')}</div>`).join(''),
         Versionen:vs.map(v=>`<div class="row ${hl===v.name?'hl':''}"><div class="f"><b>${esc(v.name)}</b><div class="chips">${loChips(v.loader)}${v.mc.map(m=>`<span class="chip">${m}</span>`).join('')}</div></div>
           <button class="btn g" data-c="${esc(v.name)}">Link kopieren</button><a class="btn" href="${esc(href(v.datei))}" ${/^https?:/.test(v.datei)?'target="_blank" rel="noopener"':'download'}>Download</a></div>`).join('')
       };

@@ -1,4 +1,5 @@
 /* ============ HIER PFLEGST DU ALLES ============
+   Beschreibung und Changelog: Markdown wie bei Modrinth, Text zwischen Backticks ` ` (mehrzeilig möglich).
    Neues Projekt = einen Block kopieren, anpassen, fertig.
    typ: 'mod' | 'tp' | 'modpack'
    datei: 'mods/name.jar' (Ordner im Repo) ODER ein kompletter Link (MediaFire, Drive ...)
@@ -17,7 +18,22 @@ const PROJEKTE = [
     typ: 'mod',
     titel: 'Beispiel-Mod',
     kurz: 'Eine kurze Zeile für die Übersicht.',
-    beschreibung: 'Erster Absatz der Beschreibung.\n\nZweiter Absatz (Leerzeile = neuer Absatz).',
+    beschreibung: `
+## Was kann die Mod?
+Beschreibung mit **fett**, *kursiv* und [Links](https://eliweg22.github.io/).
+
+- Punkt eins
+- Punkt zwei
+
+> Hinweis oder Zitat
+
+| Feature | Status |
+|---|---|
+| Server | ja |
+| Client | ja |
+
+![Bild](bilder/shot1.png)
+`,
     youtube: 'dQw4w9WgXcQ',        // ID oder kompletter Link, optional
     icon: 'bilder/beispiel-mod.png',
     autor: 'EliWeg22',
@@ -33,10 +49,6 @@ const PROJEKTE = [
       { name: '1.0.0', mc: ['1.20.1'], loader: ['fabric', 'forge'], datei: 'https://www.mediafire.com/file/xyz', datum: '2026-11-01', changelog: 'Erste Version.' }
     ]
   },
-
-
-
-
   {
     id: 'beispiel-tp',
     typ: 'tp',
@@ -51,9 +63,6 @@ const PROJEKTE = [
       { name: '2.0', mc: ['1.21.1', '1.21'], datei: 'tp/beispiel-2.0.zip', datum: '2026-12-10', changelog: 'Neue Texturen.' }
     ]
   },
-
-
-
   {
     id: 'beispiel-modpack',
     typ: 'modpack',
