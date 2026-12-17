@@ -1,6 +1,6 @@
 const $=(s,r=document)=>r.querySelector(s);
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const TYPEN={mod:'Mods',tp:'Ressourcenpakete',modpack:'Modpacks'};
+const TYPEN={tp:'Ressourcenpakete',mod:'Mods',modpack:'Modpacks'};
 const LOADER={fabric:'Fabric',forge:'Forge',neoforge:'NeoForge',quilt:'Quilt'};
 const ENV={client:'Clientseitig',server:'Serverseitig',beides:'Client und Server'};
 const vcmp=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<4;i++){if((x[i]||0)!==(y[i]||0))return(y[i]||0)-(x[i]||0)}return 0};
@@ -23,7 +23,7 @@ renderTop();
 function iconHtml(p,c='ico'){return `<img class="${c}" src="${esc(p.icon||'')}" alt="" onerror="this.style.visibility='hidden'">`}
 
 if(document.body.dataset.page==='index'){
-  const S={typ:'mod',q:'',sort:'neu',mc:new Set,lo:new Set,kat:new Set,env:new Set,vq:'',all:false};
+  const S={typ:'tp',q:'',sort:'neu',mc:new Set,lo:new Set,kat:new Set,env:new Set,vq:'',all:false};
   const tog=(set,v)=>{set.has(v)?set.delete(v):set.add(v);draw()};
   const pool=()=>PROJEKTE.filter(p=>p.typ===S.typ);
   function opts(title,arr,set,lab=x=>x){return arr.length?`<div class="box"><h3>${title}</h3>${arr.map(v=>`<label class="opt ${set.has(v)?'on':''}"><input type="checkbox" ${set.has(v)?'checked':''} data-s="${title}" data-v="${esc(v)}">${esc(lab(v))}</label>`).join('')}</div>`:''}
