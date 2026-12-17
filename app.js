@@ -27,7 +27,7 @@ renderTop();
 function iconHtml(p,c='ico'){return `<img class="${c}" src="${esc(p.icon||'')}" alt="" onerror="this.style.visibility='hidden'">`}
 
 if(document.body.dataset.page==='index'){
-  const S={typ:'tp',q:'',sort:'neu',mc:new Set,lo:new Set,kat:new Set,env:new Set,vq:'',all:false};
+  const S={typ:'tp',q:'',sort:'neu',mc:new Set,lo:new Set,kat:new Set,env:new Set,vq:'',all:false,_a:1};
   const tog=(set,v)=>{set.has(v)?set.delete(v):set.add(v);draw()};
   const pool=()=>PROJEKTE.filter(p=>p.typ===S.typ);
   function opts(title,arr,set,lab=x=>x){return arr.length?`<div class="box"><h3>${title}</h3>${arr.map(v=>`<label class="opt ${set.has(v)?'on':''}"><input type="checkbox" ${set.has(v)?'checked':''} data-s="${title}" data-v="${esc(v)}">${esc(lab(v))}</label>`).join('')}</div>`:''}
@@ -48,9 +48,10 @@ if(document.body.dataset.page==='index'){
     $('#list').innerHTML=L.length?L.map(p=>`<a class="card" href="projekt.html?id=${encodeURIComponent(p.id)}">${iconHtml(p)}<div><h2>${esc(p.titel)}${isNew(p)?'<span class="new">Neu</span>':''}</h2>
       <p class="mu">${esc(p.kurz)}</p><div class="chips">${(p.kategorien||[]).map(k=>`<span class="chip">${esc(k)}</span>`).join('')}
       ${loOf(p).map(l=>`<span class="chip ac">${LOADER[l]||l}</span>`).join('')}<span class="chip">${mcOf(p)[0]||''}${mcOf(p).length>1?' – '+mcOf(p).slice(-1):''}</span></div></div></a>`).join(''):'<div class="empty">Keine Projekte gefunden. Passe die Filter an.</div>';
+    $('#list').classList.toggle('anim',!!S._a);S._a=0;
     const f=$('#vq');if(f&&document.activeElement===document.body&&S._f){f.focus();f.setSelectionRange(99,99)}
   }
-  document.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){S.typ=t.dataset.t;['mc','lo','kat','env'].forEach(k=>S[k].clear());draw()}});
+  document.addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){S.typ=t.dataset.t;S._a=1;['mc','lo','kat','env'].forEach(k=>S[k].clear());draw()}});
   document.addEventListener('change',e=>{const el=e.target;if(el.id==='all'){S.all=el.checked;draw()}else if(el.dataset.s){const m={Spielversion:S.mc,Loader:S.lo,Kategorie:S.kat,Umgebung:S.env};tog(m[el.dataset.s],el.dataset.v)}});
   document.addEventListener('input',e=>{if(e.target.id==='vq'){S.vq=e.target.value;S._f=1;draw();const f=$('#vq');f.focus();f.setSelectionRange(99,99)}});
   $('#q').oninput=e=>{S.q=e.target.value;draw();};$('#sort').onchange=e=>{S.sort=e.target.value;draw()};

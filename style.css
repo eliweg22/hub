@@ -61,3 +61,26 @@ a{color:inherit;text-decoration:none}button,select,input{font:inherit;color:inhe
 
 .toast{position:fixed;left:50%;bottom:28px;z-index:200;max-width:90vw;padding:14px 22px;background:var(--card);color:var(--tx);border:1px solid var(--ac);border-radius:14px;font-weight:700;box-shadow:0 8px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none;transform:translate(-50%,16px);transition:opacity .25s,transform .25s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* Animationen */
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.95) translateY(8px)}to{opacity:1;transform:none}}
+body,.topbar,.card,.box,.in,.chip,.row,.tab,.ib,.prose pre,.prose code,.prose blockquote{transition:background-color .3s,color .3s,border-color .2s,transform .2s,box-shadow .2s}
+.card{transition:border-color .2s,transform .25s,box-shadow .25s,background-color .3s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.card .ico{transition:transform .3s}.card:hover .ico{transform:scale(1.05) rotate(-1.5deg)}
+.anim .card{animation:up .45s cubic-bezier(.2,.7,.2,1) both}
+.anim .card:nth-child(2){animation-delay:.05s}.anim .card:nth-child(3){animation-delay:.1s}.anim .card:nth-child(4){animation-delay:.15s}.anim .card:nth-child(5){animation-delay:.2s}.anim .card:nth-child(n+6){animation-delay:.25s}
+.tab{transition:background-color .25s,color .25s,transform .15s}.tab:hover:not(.on){background:var(--card2)}.tab:active{transform:scale(.96)}
+.opt{transition:color .15s,background-color .15s,padding-left .15s}.opt:hover{background:var(--card2);padding-left:8px}
+.btn{transition:filter .2s,transform .15s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px color-mix(in srgb,var(--ac) 35%,transparent)}.btn:active{transform:scale(.96)}
+.ib:hover{transform:translateY(-2px)}.ib:active{transform:scale(.92)}
+.sec button{transition:color .2s,border-color .2s}.sec button:hover{color:var(--tx)}
+.head{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
+.col>div>.sec~*{animation:fade .3s both}
+.col .side .box{animation:up .5s cubic-bezier(.2,.7,.2,1) both}.col .side .box:nth-child(2){animation-delay:.07s}.col .side .box:nth-child(3){animation-delay:.14s}.col .side .box:nth-child(4){animation-delay:.21s}
+.row{transition:background-color .2s,transform .2s}a.row:hover,.row:hover{background:color-mix(in srgb,var(--card2) 70%,var(--ac) 12%)}
+.gal a{display:block;overflow:hidden;border-radius:12px}.gal img{transition:transform .35s}.gal a:hover img{transform:scale(1.06)}
+.modal.on{animation:fade .2s both}.modal.on .mb{animation:pop .28s cubic-bezier(.2,.7,.2,1) both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
