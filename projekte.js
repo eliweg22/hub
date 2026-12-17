@@ -33,6 +33,10 @@ const PROJEKTE = [
       { name: '1.0.0', mc: ['1.20.1'], loader: ['fabric', 'forge'], datei: 'https://www.mediafire.com/file/xyz', datum: '2026-11-01', changelog: 'Erste Version.' }
     ]
   },
+
+
+
+
   {
     id: 'beispiel-tp',
     typ: 'tp',
@@ -47,6 +51,9 @@ const PROJEKTE = [
       { name: '2.0', mc: ['1.21.1', '1.21'], datei: 'tp/beispiel-2.0.zip', datum: '2026-12-10', changelog: 'Neue Texturen.' }
     ]
   },
+
+
+
   {
     id: 'beispiel-modpack',
     typ: 'modpack',
