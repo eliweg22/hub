@@ -49,20 +49,28 @@ Beschreibung mit **fett**, *kursiv* und [Links](https://eliweg22.github.io/).
       { name: '1.0.0', mc: ['1.20.1'], loader: ['fabric', 'forge'], datei: 'https://www.mediafire.com/file/xyz', datum: '2026-11-01', changelog: 'Erste Version.' }
     ]
   },
-  {
-    id: 'beispiel-tp',
+
+   
+{
+    id: 'sam-pvp-pack',
     typ: 'tp',
-    titel: 'Beispiel-Texturepack',
-    kurz: 'Ein 16x Pack im dunklen Stil.',
-    beschreibung: 'Beschreibung des Packs.',
-    icon: 'bilder/beispiel-tp.png',
+    titel: 'Sam__345 PvP Pack',
+    kurz: 'PvP-Texturepack für Sam__345 mit angepassten Waffen, HUD und Mod-GUIs.',
+    beschreibung: `
+## Was steckt im Pack?
+PvP-Texturepack für **Sam__345** mit angepassten Texturen und Modellen für den Kampf sowie zahlreichen GUI-Anpassungen.
+
+- **PvP & Items:** Schwerter, Bogen, Armbrust, Enderperle, Goldener Apfel, Pfeile, Schild, Feuer sowie Totem-Partikel und HUD/Herz-Sprites[cite: 1]
+- **Mod-Support:** Zahlreiche angepasste GUI-Texturen (u. a. AE2, Mekanism, Refined Storage, Twilight Forest, Iron Furnaces, Sophisticated Core)[cite: 1]
+`,
+    icon: 'bilder/sam-pvp-pack.png',
     autor: 'EliWeg22',
-    kategorien: ['Dekoration'],
-    umgebung: 'client',
+    kategorien: ['PvP', 'GUI'],
     versionen: [
-      { name: '2.0', mc: ['1.21.1', '1.21'], datei: 'tp/beispiel-2.0.zip', datum: '2026-12-10', changelog: 'Neue Texturen.' }
+      { name: '1.0', mc: ['1.21.1'], datei: 'tp/sam-pvp-pack.zip', datum: '2026-12-17', changelog: 'Erste Version des PvP-Packs für Sam__345.' }
     ]
   },
+
   {
     id: 'beispiel-modpack',
     typ: 'modpack',
