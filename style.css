@@ -58,3 +58,6 @@ a{color:inherit;text-decoration:none}button,select,input{font:inherit;color:inhe
 .prose blockquote{border-left:4px solid var(--ac);background:var(--card);padding:10px 16px;border-radius:0 12px 12px 0;color:var(--mu)}
 .prose hr{border:0;border-top:1px solid var(--bd)}
 .prose table{border-collapse:collapse;display:block;overflow-x:auto}.prose th,.prose td{border:1px solid var(--bd);padding:8px 12px}.prose th{background:var(--card)}
+
+.toast{position:fixed;left:50%;bottom:28px;z-index:200;max-width:90vw;padding:14px 22px;background:var(--card);color:var(--tx);border:1px solid var(--ac);border-radius:14px;font-weight:700;box-shadow:0 8px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none;transform:translate(-50%,16px);transition:opacity .25s,transform .25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}

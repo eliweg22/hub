@@ -11,6 +11,9 @@ const lastOf=p=>p.versionen.map(v=>v.datum||'').sort().pop()||'';
 const isNew=p=>lastOf(p)&&(Date.now()-new Date(lastOf(p)))/864e5<=14;
 const yt=s=>{s=String(s||'');const m=s.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/)||s.match(/^([\w-]{11})$/);return m&&m[1]};
 const href=d=>d;
+function toast(t){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}
+  el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),5000)}
+const copy=u=>(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Link kopiert ✓')).catch(()=>toast('Kopieren nicht möglich. Link: '+u));
 const md=s=>window.marked?marked.parse(String(s||''),{breaks:true}):esc(s).replace(/\n/g,'<br>');
 const root=document.documentElement;
 try{root.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){root.dataset.theme='dark'}
@@ -95,11 +98,11 @@ if(document.body.dataset.page==='projekt'){
     }
     M.addEventListener('click',e=>{const t=e.target.closest('[data-tab]'),c=e.target.closest('[data-c]');
       if(t){tab=t.dataset.tab;view()}
-      if(c){navigator.clipboard?.writeText(link(c.dataset.c));c.textContent='Kopiert!'}
+      if(c)copy(link(c.dataset.c))
       const sh=e.target.closest('#sh');
       if(sh){const u=`${location.origin}${location.pathname}?id=${encodeURIComponent(p.id)}`;
         if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:p.titel,text:p.titel,url:u}).catch(()=>{})}
-        else{navigator.clipboard?.writeText(u);sh.textContent='✓';sh.title='Link kopiert';setTimeout(view,1200)}}
+        else copy(u)}
       if(e.target.id==='dl')modal()});
     $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('[data-x]'))$('#modal').classList.remove('on')});
     document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('on')});
